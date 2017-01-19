@@ -36,3 +36,9 @@ Build the documentation.
 cd /opt/ceylond
 ceylon doc de.lucaswerkmeister.ceylond.{core,recordBased,packetBased,daemonizeProgram}
 ```
+
+Create a Herd upload. Upload everything with `ceylon copy`.
+
+```sh
+ceylon copy --out https://modules.ceylon-lang.org/uploads/85617/repo/ --user lucaswerkmeister --pass 'XXX' --all de.lucaswerkmeister.ceylond.{core,recordBased,packetBased,daemonizeProgram}/1.0.0
+```
