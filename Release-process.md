@@ -104,3 +104,33 @@ ceylon copy --js --with-dependencies --include-language --out node_modules de.lu
 nobuild= ./test
 ls modules # check that the only folder inside is test, i. e., the ceylon.ast modules really came from the Herd upload
 ```
+
+Edit the build script to change the repo URL back to Herd. Run it again:
+
+```sh
+time sudo systemd-nspawn --ephemeral -M Debian-Jessie-ceylondeps-1.3.1 /bin/bash < build
+```
+
+Rejoice that the checksums are still identical.
+
+Remove the `version-` qualifier from the `git checkout` line in the build script. Write and create the tag.
+
+```sh
+git tag -s -F CHANGES 1.0.0
+```
+
+We want to verify the build again on a completely fresh Debian system. For that, we first need to make sure the base image is up to date.
+
+```sh
+sudo machinectl read-only Debian-Jessie-Base false
+time sudo systemd-nspawn -M Debian-Jessie-Base /bin/sh -c 'apt update && apt upgrade --yes'
+sudo machinectl read-only Debian-Jessie-Base true
+```
+
+Verify one last time that the reproducible build works on a completely fresh Debian system. Since the tag hasn’t been pushed yet, we re-add the version- qualifier in sed.
+
+```sh
+git show --pretty=format:%m 1.0.0 | sed -n '/#!/,/exit 0/{s/^    //;s/checkout /checkout version-/;p}' | sudo systemd-nspawn --ephemeral -M Debian-Jessie-Base /bin/bash
+```
+
+Push the tag.
