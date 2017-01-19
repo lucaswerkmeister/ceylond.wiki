@@ -133,4 +133,31 @@ Verify one last time that the reproducible build works on a completely fresh Deb
 git show --pretty=format:%m 1.0.0 | sed -n '/#!/,/exit 0/{s/^    //;s/checkout /checkout version-/;p}' | sudo systemd-nspawn --ephemeral -M Debian-Jessie-Base /bin/bash
 ```
 
-Push the tag.
+Push the tag. Test the ultra-condensed “tweet” version of the reproducible build script:
+
+```sh
+mkdir deb
+sudo debootstrap jessie deb
+git show 1.0.0 | sed -n '/#!/,/exit 0/p' | sudo systemd-nspawn -D deb /bin/bash
+```
+
+Go to the GitHub release page and edit the tag to turn the message into proper Markdown (mostly: undo line breaking).
+
+Download the release files from Herd:
+
+```sh
+cd /tmp
+mkdir ceylond
+cd ceylond
+for mod in core recordBased packetBased daemonizeProgram; do wget https://modules.ceylon-lang.org/repo/1/de/lucaswerkmeister/ceylond/$mod/1.0.0/de.lucaswerkmeister.ceylond.$mod-1.0.0{.car,.js,-model.js,.src}{,.sha1}; done
+```
+
+Verify that you have 32 files:
+
+```sh
+find -type f | wc -l
+```
+
+Add them all to the GitHub release, in groups of 2 files. (If you upload too many at once, you get an error, and you’ll have to delete them all again one by one. Very annoying.)
+
+Publish the GitHub release. Proceed with cformat release.
