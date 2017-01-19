@@ -54,3 +54,27 @@ time sudo systemd-nspawn --ephemeral -M Debian-Jessie-ceylondeps-1.3.1 /bin/bash
 ```
 
 Rejoice that it prints four pairs of two identical checksums at the end.
+
+Enter the persistent container again.
+
+```sh
+sudo systemd-nspawn -M Debian-Jessie-ceylond-1.0.0
+```
+
+We want to compile the test module now. But since it uses some UTF-8 files, we’ll have to install locales first.
+
+```sh
+apt install locales
+dpkg-reconfigure locales # enable en_US.UTF-8 (as of this writing: 146 on Jessie, 152 on Stretch)
+export LC_ALL=en_US.UTF-8 # ignore bash’s warning
+```
+
+Compile the test module, using the uploaded module.
+
+```sh
+cd /opt/ceylond
+rm -rf modules
+ceylon compile,fat-jar --rep https://modules.ceylon-lang.org/uploads/85617/public/repo/ --rep modules/ test.de.lucaswerkmeister.ceylond
+```
+
+Since there’s no `systemd-socket-activate` in Debian Jessie, we can’t actually run the tests in the container. Instead, I ran them on my laptop.
