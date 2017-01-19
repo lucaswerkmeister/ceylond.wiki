@@ -78,3 +78,13 @@ ceylon compile,fat-jar --rep https://modules.ceylon-lang.org/uploads/85617/publi
 ```
 
 Since there’s no `systemd-socket-activate` in Debian Jessie, we can’t actually run the tests in the container. Instead, I ran them on my laptop.
+
+```sh
+cd ~/git/ceylon/ceylond
+rm -rf modules node_modules
+ceylon compile --rep https://modules.ceylon-lang.org/uploads/85617/public/repo/ test.de.lucaswerkmeister.ceylond
+ceylon fat-jar --rep https://modules.ceylon-lang.org/uploads/85617/public/repo/ --rep modules/ test.de.lucaswerkmeister.ceylond
+ceylon compile-js --rep https://modules.ceylon-lang.org/uploads/85617/public/repo/ test.de.lucaswerkmeister.ceylond
+ceylon copy --js --with-dependencies --include-language --out node_modules --rep https://modules.ceylon-lang.org/uploads/85617/public/repo/ --rep modules de.lucaswerkmeister.ceylond.{core,recordBased,packetBased,daemonizeProgram} test.de.lucaswerkmeister.ceylond
+nobuild= ./test
+```
