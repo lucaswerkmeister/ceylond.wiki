@@ -87,4 +87,7 @@ ceylon fat-jar --rep https://modules.ceylon-lang.org/uploads/85617/public/repo/ 
 ceylon compile-js --rep https://modules.ceylon-lang.org/uploads/85617/public/repo/ test.de.lucaswerkmeister.ceylond
 ceylon copy --js --with-dependencies --include-language --out node_modules --rep https://modules.ceylon-lang.org/uploads/85617/public/repo/ --rep modules de.lucaswerkmeister.ceylond.{core,recordBased,packetBased,daemonizeProgram} test.de.lucaswerkmeister.ceylond
 nobuild= ./test
+ls modules # check that the only folder inside is test, i. e., the ceylon.ast modules really came from the Herd upload
 ```
+
+Publish the upload.
