@@ -91,3 +91,16 @@ ls modules # check that the only folder inside is test, i. e., the ceylon.ast mo
 ```
 
 Publish the upload.
+
+Run the tests again, this time from Herd.
+
+```sh
+cd ~/git/ceylon/ceylond
+rm -rf modules node_modules
+ceylon compile test.de.lucaswerkmeister.ceylond
+ceylon fat-jar test.de.lucaswerkmeister.ceylond
+ceylon compile-js test.de.lucaswerkmeister.ceylond
+ceylon copy --js --with-dependencies --include-language --out node_modules de.lucaswerkmeister.ceylond.{core,recordBased,packetBased,daemonizeProgram} test.de.lucaswerkmeister.ceylond
+nobuild= ./test
+ls modules # check that the only folder inside is test, i. e., the ceylon.ast modules really came from the Herd upload
+```
