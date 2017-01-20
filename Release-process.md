@@ -160,4 +160,4 @@ find -type f | wc -l
 
 Add them all to the GitHub release, in groups of 2 files. (If you upload too many at once, you get an error, and you’ll have to delete them all again one by one. Very annoying.)
 
-Publish the GitHub release. Proceed with cformat release.
+Publish the GitHub release. [Proceed with cformat release.](https://github.com/lucaswerkmeister/cformat/wiki/Release-process/f28bd8b3b59b3a76f968c20573119a545f482ccd)
