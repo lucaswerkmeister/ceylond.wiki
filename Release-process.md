@@ -30,7 +30,7 @@ Enter the container.
 sudo systemd-nspawn -M Debian-Jessie-ceylond-1.0.0
 ```
 
-Build the documentation.
+Build the documentation. (2017-05-27 addendum: I just noticed that the docs on Herd have broken encoding, so perhaps next time set the encoding before this step, instead of only when starting with the tests.)
 
 ```sh
 cd /opt/ceylond
